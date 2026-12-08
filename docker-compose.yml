@@ -1,0 +1,15 @@
+services:
+  target:
+    image: alpine
+    command: sleep infinity
+  attacker:
+    image: alpine
+    command: sleep infinity
+  suricata:
+    image: jasonish/suricata:latest
+    network_mode: "service:target"
+    cap_add: [NET_ADMIN, NET_RAW, SYS_NICE]
+    volumes:
+      - ./rules:/rules
+      - ./logs:/var/log/suricata
+    command: -i eth0 -S /rules/local.rules -k none
