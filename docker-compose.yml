@@ -1,7 +1,6 @@
 services:
   target:
-    image: alpine
-    command: sleep infinity
+    image: nginx:alpine
   attacker:
     image: alpine
     command: sleep infinity
